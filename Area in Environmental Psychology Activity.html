@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space & Mind: Area Problems in Environmental Psychology</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f4f0; color: #2d2d2d; }
+  header {
+    background: linear-gradient(135deg, #2e7d52, #4caf82);
+    color: white; padding: 28px 24px; text-align: center;
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { font-size: 0.95rem; opacity: 0.9; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 3px 12px; font-size: 0.8rem; margin-top: 8px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+  .intro-box {
+    background: #fff; border-left: 5px solid #2e7d52; border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .intro-box h2 { color: #2e7d52; margin-bottom: 8px; font-size: 1.05rem; }
+  .intro-box p { font-size: 0.92rem; line-height: 1.6; color: #444; }
+
+  .progress-bar-wrap { background: #dde8e0; border-radius: 20px; height: 10px; margin-bottom: 24px; }
+  .progress-bar { background: linear-gradient(90deg, #2e7d52, #7bc8a4); height: 10px; border-radius: 20px; transition: width 0.5s; }
+  .progress-label { font-size: 0.8rem; color: #666; margin-bottom: 6px; }
+
+  .card {
+    background: white; border-radius: 14px; padding: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08); margin-bottom: 20px;
+    display: none;
+  }
+  .card.active { display: block; }
+
+  .scenario-tag {
+    display: inline-block; background: #e8f5ee; color: #2e7d52;
+    border-radius: 20px; padding: 3px 12px; font-size: 0.78rem;
+    font-weight: 600; margin-bottom: 12px; letter-spacing: 0.5px;
+  }
+  .psych-link {
+    background: #f0f8f4; border: 1px solid #b2dac4; border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0; font-size: 0.87rem; color: #1f5c3a;
+  }
+  .psych-link strong { display: block; margin-bottom: 3px; }
+
+  .diagram {
+    background: #f8fdf9; border: 2px dashed #aed6be; border-radius: 10px;
+    padding: 16px; margin: 14px 0; text-align: center;
+  }
+  svg text { font-family: 'Segoe UI', sans-serif; }
+
+  .question { font-weight: 600; margin: 14px 0 8px; font-size: 0.97rem; color: #1a1a1a; }
+  .sub-q { margin: 8px 0 4px; font-size: 0.9rem; color: #333; }
+
+  .input-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
+  .input-row label { font-size: 0.88rem; color: #555; min-width: 140px; }
+  input[type=number] {
+    border: 2px solid #c5dece; border-radius: 8px; padding: 7px 12px;
+    font-size: 0.95rem; width: 110px; outline: none; transition: border 0.2s;
+  }
+  input[type=number]:focus { border-color: #2e7d52; }
+  .unit { font-size: 0.85rem; color: #777; }
+
+  .btn {
+    padding: 10px 22px; border: none; border-radius: 9px;
+    font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-check { background: #2e7d52; color: white; }
+  .btn-check:hover { background: #235f3e; }
+  .btn-next { background: #4caf82; color: white; }
+  .btn-next:hover { background: #3a9a6e; }
+  .btn-next { display: none; }
+
+  .feedback {
+    margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+    font-size: 0.9rem; display: none; line-height: 1.6;
+  }
+  .feedback.correct { background: #e8f5ee; border: 1px solid #7bc8a4; color: #1f5c3a; }
+  .feedback.incorrect { background: #fef3ee; border: 1px solid #f4a97a; color: #8b3a0f; }
+  .feedback.partial { background: #fffbe6; border: 1px solid #f0d060; color: #5a4200; }
+
+  .btn-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+  .hint-btn {
+    background: none; border: 2px solid #aed6be; color: #2e7d52;
+    border-radius: 8px; padding: 6px 14px; font-size: 0.83rem; cursor: pointer;
+  }
+  .hint-box {
+    background: #f5fff9; border: 1px dashed #7bc8a4; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.86rem; color: #2e5e3a; display: none; margin-top: 8px;
+  }
+
+  .score-card {
+    background: linear-gradient(135deg, #2e7d52, #4caf82); color: white;
+    border-radius: 14px; padding: 32px 24px; text-align: center;
+    display: none;
+  }
+  .score-card h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  .score-num { font-size: 3rem; font-weight: 700; margin: 10px 0; }
+  .score-msg { font-size: 1rem; opacity: 0.92; margin-bottom: 20px; }
+  .restart-btn { background: white; color: #2e7d52; border: none; border-radius: 10px; padding: 12px 28px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+
+  .key-concepts {
+    background: white; border-radius: 14px; padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 24px;
+  }
+  .key-concepts h3 { color: #2e7d52; margin-bottom: 12px; font-size: 1rem; }
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .concept-chip {
+    background: #f0f8f4; border: 1px solid #b2dac4; border-radius: 8px;
+    padding: 10px 12px; font-size: 0.83rem;
+  }
+  .concept-chip strong { display: block; color: #2e7d52; margin-bottom: 3px; }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.3rem; }
+    .score-num { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Space & Mind</h1>
+  <p>Area Maths meets Environmental Psychology</p>
+  <span class="badge">Year 9 Numeracy Activity</span>
+</header>
+
+<div class="container">
+
+  <!-- Key Concepts -->
+  <div class="key-concepts">
+    <h3>📚 Key Concepts for Today</h3>
+    <div class="concept-grid">
+      <div class="concept-chip"><strong>Personal Space</strong>The invisible zone around us we feel comfortable in (Proxemics theory – Edward Hall)</div>
+      <div class="concept-chip"><strong>Crowding</strong>When density makes people feel stressed or uncomfortable</div>
+      <div class="concept-chip"><strong>Territoriality</strong>How people claim and defend spaces as their own</div>
+      <div class="concept-chip"><strong>Biophilic Design</strong>Including nature in built environments to boost wellbeing</div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-box">
+    <h2>How does space affect our minds?</h2>
+    <p>Environmental psychologists study how our surroundings influence how we think, feel, and behave. In this activity, you'll solve real-world <strong>area problems</strong> set in contexts from environmental psychology — from classrooms to parks to offices.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-label" id="progressLabel">Question 1 of 4</div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:25%"></div></div>
+
+  <!-- ===================== QUESTION 1 ===================== -->
+  <div class="card active" id="q1">
+    <span class="scenario-tag">🏫 SCENARIO 1: Classroom Design</span>
+    <h3 style="margin-bottom:10px;">How much space does each student get?</h3>
+    <div class="psych-link">
+      <strong>🧠 Psych Connection: Crowding & Performance</strong>
+      Research shows that when students have less than 2.3 m² of personal space in a classroom, stress levels rise and learning outcomes drop.
+    </div>
+    <div class="diagram">
+      <svg width="280" height="160" viewBox="0 0 280 160">
+        <rect x="20" y="20" width="240" height="120" fill="#d4edda" stroke="#2e7d52" stroke-width="2.5" rx="6"/>
+        <text x="140" y="95" text-anchor="middle" fill="#2e7d52" font-size="13" font-weight="bold">Classroom</text>
+        <line x1="20" y1="155" x2="260" y2="155" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="260" y1="155" x2="20" y2="155" stroke="#555" stroke-width="1.5"/>
+        <text x="140" y="148" text-anchor="middle" fill="#333" font-size="11">12 m</text>
+        <line x1="270" y1="20" x2="270" y2="140" stroke="#555" stroke-width="1.5"/>
+        <text x="276" y="85" fill="#333" font-size="11">9 m</text>
+      </svg>
+    </div>
+    <p class="question">The classroom is 12 m long and 9 m wide. There are 28 students inside.</p>
+    <p class="sub-q">a) What is the total area of the classroom?</p>
+    <div class="input-row">
+      <label>Total area:</label>
+      <input type="number" id="q1a" placeholder="?" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">b) How much floor space does each student get? (Round to 2 decimal places)</p>
+    <div class="input-row">
+      <label>Space per student:</label>
+      <input type="number" id="q1b" placeholder="?" step="0.01" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">c) Is this above or below the 2.3 m² wellbeing threshold?</p>
+    <div style="margin:6px 0; display:flex; gap:12px;">
+      <label><input type="radio" name="q1c" value="above"> Above</label>
+      <label><input type="radio" name="q1c" value="below"> Below</label>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="hint-btn" onclick="toggleHint('h1')">💡 Hint</button>
+      <div class="hint-box" id="h1">Area of a rectangle = length × width. Then divide by the number of students.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkQ1()">Check Answer</button>
+      <button class="btn btn-next" id="next1" onclick="goTo(2)">Next Question →</button>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- ===================== QUESTION 2 ===================== -->
+  <div class="card" id="q2">
+    <span class="scenario-tag">🌳 SCENARIO 2: Green Space & Wellbeing</span>
+    <h3 style="margin-bottom:10px;">Designing a restorative park</h3>
+    <div class="psych-link">
+      <strong>🧠 Psych Connection: Attention Restoration Theory (Kaplan & Kaplan)</strong>
+      Natural green spaces help restore mental fatigue. Studies suggest a minimum of 30% green coverage in urban areas improves residents' wellbeing.
+    </div>
+    <div class="diagram">
+      <svg width="300" height="170" viewBox="0 0 300 170">
+        <!-- Outer park -->
+        <rect x="20" y="15" width="260" height="140" fill="#c8e6c9" stroke="#2e7d52" stroke-width="2.5" rx="6"/>
+        <text x="150" y="33" text-anchor="middle" fill="#1b5e20" font-size="11" font-weight="bold">Park: 50 m × 30 m</text>
+        <!-- Paved area -->
+        <rect x="100" y="60" width="100" height="60" fill="#d7ccc8" stroke="#795548" stroke-width="2" rx="4"/>
+        <text x="150" y="94" text-anchor="middle" fill="#4e342e" font-size="10">Paved area</text>
+        <text x="150" y="108" text-anchor="middle" fill="#4e342e" font-size="10">20 m × 14 m</text>
+      </svg>
+    </div>
+    <p class="question">A rectangular park measures 50 m × 30 m. A paved seating area (20 m × 14 m) is built in the centre. The rest is grass.</p>
+    <p class="sub-q">a) What is the total area of the park?</p>
+    <div class="input-row">
+      <label>Park area:</label>
+      <input type="number" id="q2a" placeholder="?" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">b) What is the area of the paved section?</p>
+    <div class="input-row">
+      <label>Paved area:</label>
+      <input type="number" id="q2b" placeholder="?" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">c) What is the area of the grass? </p>
+    <div class="input-row">
+      <label>Grass area:</label>
+      <input type="number" id="q2c" placeholder="?" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">d) What percentage of the park is green space? (Round to 1 decimal place)</p>
+    <div class="input-row">
+      <label>Green %:</label>
+      <input type="number" id="q2d" placeholder="?" step="0.1" min="0">
+      <span class="unit">%</span>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="hint-btn" onclick="toggleHint('h2')">💡 Hint</button>
+      <div class="hint-box" id="h2">Grass area = Total park area − Paved area. Percentage = (grass area ÷ total area) × 100.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkQ2()">Check Answer</button>
+      <button class="btn btn-next" id="next2" onclick="goTo(3)">Next Question →</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- ===================== QUESTION 3 ===================== -->
+  <div class="card" id="q3">
+    <span class="scenario-tag">🏢 SCENARIO 3: Office Layout & Productivity</span>
+    <h3 style="margin-bottom:10px;">Open plan vs private offices</h3>
+    <div class="psych-link">
+      <strong>🧠 Psych Connection: Privacy & Control</strong>
+      Environmental psychologists have found that workers with more personal territory report higher job satisfaction and lower stress. The recommended minimum is 10 m² per worker.
+    </div>
+    <div class="diagram">
+      <svg width="300" height="170" viewBox="0 0 300 170">
+        <!-- Open plan -->
+        <rect x="15" y="20" width="125" height="130" fill="#bbdefb" stroke="#1565c0" stroke-width="2" rx="6"/>
+        <text x="77" y="50" text-anchor="middle" fill="#0d47a1" font-size="11" font-weight="bold">Open Plan</text>
+        <text x="77" y="65" text-anchor="middle" fill="#0d47a1" font-size="10">25 m × 18 m</text>
+        <text x="77" y="100" text-anchor="middle" fill="#0d47a1" font-size="10">40 workers</text>
+        <!-- Private -->
+        <rect x="160" y="20" width="125" height="130" fill="#f8bbd0" stroke="#880e4f" stroke-width="2" rx="6"/>
+        <text x="222" y="50" text-anchor="middle" fill="#880e4f" font-size="11" font-weight="bold">Private Offices</text>
+        <text x="222" y="65" text-anchor="middle" fill="#880e4f" font-size="10">Each: 6 m × 5 m</text>
+        <text x="222" y="100" text-anchor="middle" fill="#880e4f" font-size="10">8 offices, 1 person each</text>
+      </svg>
+    </div>
+    <p class="question">An office building has two zones. <strong>Open plan:</strong> 25 m × 18 m, shared by 40 workers. <strong>Private offices:</strong> 8 rooms, each 6 m × 5 m, one person per room.</p>
+    <p class="sub-q">a) How much space does each open-plan worker get?</p>
+    <div class="input-row">
+      <label>Open plan per worker:</label>
+      <input type="number" id="q3a" placeholder="?" step="0.1" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">b) How much space does each private office worker get?</p>
+    <div class="input-row">
+      <label>Private office per worker:</label>
+      <input type="number" id="q3b" placeholder="?" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">c) How much MORE space does a private office worker have compared to an open-plan worker?</p>
+    <div class="input-row">
+      <label>Difference:</label>
+      <input type="number" id="q3c" placeholder="?" step="0.1" min="0">
+      <span class="unit">m²</span>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="hint-btn" onclick="toggleHint('h3')">💡 Hint</button>
+      <div class="hint-box" id="h3">Area = length × width. Divide total area by number of workers for each zone. Then subtract to find the difference.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkQ3()">Check Answer</button>
+      <button class="btn btn-next" id="next3" onclick="goTo(4)">Next Question →</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- ===================== QUESTION 4 ===================== -->
+  <div class="card" id="q4">
+    <span class="scenario-tag">🏠 SCENARIO 4: Proxemics — Personal Space Zones</span>
+    <h3 style="margin-bottom:10px;">Mapping Edward Hall's space zones</h3>
+    <div class="psych-link">
+      <strong>🧠 Psych Connection: Proxemics (Edward Hall, 1966)</strong>
+      Hall described four zones: Intimate (0–0.45 m), Personal (0.45–1.2 m), Social (1.2–3.6 m), and Public (3.6+ m). We can model these as circular areas!
+    </div>
+    <div class="diagram">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <circle cx="140" cy="100" r="90" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+        <circle cx="140" cy="100" r="60" fill="#bbdefb" stroke="#1976d2" stroke-width="1.5"/>
+        <circle cx="140" cy="100" r="30" fill="#90caf9" stroke="#1e88e5" stroke-width="1.5"/>
+        <circle cx="140" cy="100" r="12" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+        <text x="140" y="103" text-anchor="middle" fill="white" font-size="8" font-weight="bold">You</text>
+        <text x="140" y="76" text-anchor="middle" fill="#0d47a1" font-size="9">Intimate</text>
+        <text x="140" y="52" text-anchor="middle" fill="#0d47a1" font-size="9">Personal</text>
+        <text x="140" y="28" text-anchor="middle" fill="#0d47a1" font-size="9">Social</text>
+        <text x="140" y="8" text-anchor="middle" fill="#0d47a1" font-size="9">Public</text>
+      </svg>
+    </div>
+    <p class="question">Use the formula <strong>Area = π × r²</strong> (use π = 3.14) to calculate the area of each zone. Round to 2 decimal places.</p>
+    <p class="sub-q">a) Intimate zone: radius = 0.45 m</p>
+    <div class="input-row">
+      <label>Intimate area:</label>
+      <input type="number" id="q4a" placeholder="?" step="0.01" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">b) Personal zone: radius = 1.2 m</p>
+    <div class="input-row">
+      <label>Personal area:</label>
+      <input type="number" id="q4b" placeholder="?" step="0.01" min="0">
+      <span class="unit">m²</span>
+    </div>
+    <p class="sub-q">c) Social zone: radius = 3.6 m</p>
+    <div class="input-row">
+      <label>Social area:</label>
+      <input type="number" id="q4c" placeholder="?" step="0.01" min="0">
+      <span class="unit">m²</span>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="hint-btn" onclick="toggleHint('h4')">💡 Hint</button>
+      <div class="hint-box" id="h4">Example: π × (0.45)² = 3.14 × 0.2025 = 0.64 m²</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkQ4()">Check Answer</button>
+      <button class="btn btn-next" id="next4" onclick="showScore()">See My Results →</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- Score Card -->
+  <div class="score-card" id="scoreCard">
+    <h2>🌿 Activity Complete!</h2>
+    <div class="score-num" id="scoreNum">0/4</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <div style="background:rgba(255,255,255,0.15); border-radius:10px; padding:14px; margin-bottom:20px; font-size:0.9rem; text-align:left;">
+      <strong>💭 Reflection Questions:</strong><br><br>
+      1. Which space had the most impact on wellbeing, and why?<br><br>
+      2. How does crowding in a classroom compare to crowding in a park — does the context change how we feel?<br><br>
+      3. Can you think of a space in your school or community that could be redesigned to improve wellbeing?
+    </div>
+    <button class="restart-btn" onclick="restart()">🔄 Try Again</button>
+  </div>
+
+</div>
+
+<script>
+  let score = 0;
+  let answered = [false, false, false, false];
+
+  function toggleHint(id) {
+    const h = document.getElementById(id);
+    h.style.display = h.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function showFeedback(id, correct, msg) {
+    const el = document.getElementById(id);
+    el.style.display = 'block';
+    el.className = 'feedback ' + (correct === true ? 'correct' : correct === 'partial' ? 'partial' : 'incorrect');
+    el.innerHTML = msg;
+  }
+
+  function near(val, target, tol=0.1) {
+    return Math.abs(val - target) <= tol;
+  }
+
+  function checkQ1() {
+    if (answered[0]) return;
+    const a = parseFloat(document.getElementById('q1a').value);
+    const b = parseFloat(document.getElementById('q1b').value);
+    const c = document.querySelector('input[name="q1c"]:checked');
+    let correct = 0;
+    let msg = '';
+
+    if (near(a, 108)) { correct++; msg += '✅ Area = 12 × 9 = <strong>108 m²</strong><br>'; }
+    else { msg += `❌ Area: 12 × 9 = 108 m², you entered ${a}<br>`; }
+
+    if (near(b, 3.86, 0.05)) { correct++; msg += '✅ Space per student = 108 ÷ 28 = <strong>3.86 m²</strong><br>'; }
+    else { msg += `❌ Per student: 108 ÷ 28 = 3.86 m², you entered ${b}<br>`; }
+
+    if (c && c.value === 'above') { correct++; msg += '✅ <strong>Above</strong> the 2.3 m² threshold — good news!<br>'; }
+    else { msg += '❌ 3.86 > 2.3, so it is <strong>above</strong> the threshold.<br>'; }
+
+    const allRight = correct === 3;
+    msg += '<br>' + (allRight ? '🌿 Great work! This classroom meets the wellbeing standard.' : `You got ${correct}/3 parts right — review and try again!`);
+
+    if (allRight && !answered[0]) { score++; answered[0] = true; }
+    else if (!answered[0]) { answered[0] = true; }
+
+    showFeedback('fb1', allRight ? true : correct > 1 ? 'partial' : false, msg);
+    document.getElementById('next1').style.display = 'inline-block';
+  }
+
+  function checkQ2() {
+    if (answered[1]) return;
+    const a = parseFloat(document.getElementById('q2a').value);
+    const b = parseFloat(document.getElementById('q2b').value);
+    const c = parseFloat(document.getElementById('q2c').value);
+    const d = parseFloat(document.getElementById('q2d').value);
+    let correct = 0, msg = '';
+
+    if (near(a, 1500)) { correct++; msg += '✅ Park area = 50 × 30 = <strong>1500 m²</strong><br>'; }
+    else { msg += `❌ Park: 50 × 30 = 1500 m², you entered ${a}<br>`; }
+
+    if (near(b, 280)) { correct++; msg += '✅ Paved area = 20 × 14 = <strong>280 m²</strong><br>'; }
+    else { msg += `❌ Paved: 20 × 14 = 280 m², you entered ${b}<br>`; }
+
+    if (near(c, 1220)) { correct++; msg += '✅ Grass = 1500 − 280 = <strong>1220 m²</strong><br>'; }
+    else { msg += `❌ Grass: 1500 − 280 = 1220 m², you entered ${c}<br>`; }
+
+    if (near(d, 81.3, 0.2)) { correct++; msg += '✅ Green % = (1220 ÷ 1500) × 100 = <strong>81.3%</strong><br>'; }
+    else { msg += `❌ Green %: (1220 ÷ 1500) × 100 = 81.3%, you entered ${d}<br>`; }
+
+    const allRight = correct === 4;
+    msg += '<br>' + (allRight ? '🌿 Excellent! 81.3% green space — well above the 30% recommendation!' : `${correct}/4 correct. Check your working!`);
+
+    if (allRight && !answered[1]) { score++; answered[1] = true; }
+    else { answered[1] = true; }
+
+    showFeedback('fb2', allRight ? true : correct >= 2 ? 'partial' : false, msg);
+    document.getElementById('next2').style.display = 'inline-block';
+  }
+
+  function checkQ3() {
+    if (answered[2]) return;
+    const a = parseFloat(document.getElementById('q3a').value);
+    const b = parseFloat(document.getElementById('q3b').value);
+    const c = parseFloat(document.getElementById('q3c').value);
+    let correct = 0, msg = '';
+
+    if (near(a, 11.25, 0.1)) { correct++; msg += '✅ Open plan: (25×18) ÷ 40 = <strong>11.25 m²</strong><br>'; }
+    else { msg += `❌ Open plan: 450 ÷ 40 = 11.25 m², you entered ${a}<br>`; }
+
+    if (near(b, 30)) { correct++; msg += '✅ Private office: 6 × 5 = <strong>30 m²</strong><br>'; }
+    else { msg += `❌ Private: 6 × 5 = 30 m², you entered ${b}<br>`; }
+
+    if (near(c, 18.75, 0.1)) { correct++; msg += '✅ Difference = 30 − 11.25 = <strong>18.75 m²</strong><br>'; }
+    else { msg += `❌ Difference: 30 − 11.25 = 18.75 m², you entered ${c}<br>`; }
+
+    const allRight = correct === 3;
+    msg += '<br>' + (allRight ? '🌿 Perfect! Private workers have nearly 3× more space — a big impact on wellbeing.' : `${correct}/3 correct. Keep going!`);
+
+    if (allRight && !answered[2]) { score++; answered[2] = true; }
+    else { answered[2] = true; }
+
+    showFeedback('fb3', allRight ? true : correct >= 2 ? 'partial' : false, msg);
+    document.getElementById('next3').style.display = 'inline-block';
+  }
+
+  function checkQ4() {
+    if (answered[3]) return;
+    const a = parseFloat(document.getElementById('q4a').value);
+    const b = parseFloat(document.getElementById('q4b').value);
+    const c = parseFloat(document.getElementById('q4c').value);
+    let correct = 0, msg = '';
+
+    // π × r²: 3.14 × 0.2025 = 0.64; 3.14 × 1.44 = 4.52; 3.14 × 12.96 = 40.69
+    if (near(a, 0.64, 0.05)) { correct++; msg += '✅ Intimate: 3.14 × 0.45² = <strong>0.64 m²</strong><br>'; }
+    else { msg += `❌ Intimate: 3.14 × 0.2025 = 0.64 m², you entered ${a}<br>`; }
+
+    if (near(b, 4.52, 0.06)) { correct++; msg += '✅ Personal: 3.14 × 1.2² = <strong>4.52 m²</strong><br>'; }
+    else { msg += `❌ Personal: 3.14 × 1.44 = 4.52 m², you entered ${b}<br>`; }
+
+    if (near(c, 40.69, 0.2)) { correct++; msg += '✅ Social: 3.14 × 3.6² = <strong>40.69 m²</strong><br>'; }
+    else { msg += `❌ Social: 3.14 × 12.96 = 40.69 m², you entered ${c}<br>`; }
+
+    const allRight = correct === 3;
+    msg += '<br>' + (allRight ? '🌿 Brilliant! Notice how quickly our social zone expands — it covers over 40 m²!' : `${correct}/3 correct. Check your squaring!`);
+
+    if (allRight && !answered[3]) { score++; answered[3] = true; }
+    else { answered[3] = true; }
+
+    showFeedback('fb4', allRight ? true : correct >= 2 ? 'partial' : false, msg);
+    document.getElementById('next4').style.display = 'inline-block';
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.getElementById('q' + n).classList.add('active');
+    const labels = ['Question 1 of 4','Question 2 of 4','Question 3 of 4','Question 4 of 4'];
+    const widths = ['25%','50%','75%','100%'];
+    document.getElementById('progressLabel').textContent = labels[n-1];
+    document.getElementById('progressBar').style.width = widths[n-1];
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function showScore() {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    const sc = document.getElementById('scoreCard');
+    sc.style.display = 'block';
+    document.getElementById('scoreNum').textContent = score + '/4';
+    const msgs = [
+      "Keep practising — review the worked solutions and try again!",
+      "Good effort! You're building your understanding nicely.",
+      "Well done! You've got a solid grasp of area in context.",
+      "Outstanding! You aced every scenario — a spatial thinking star! 🌟"
+    ];
+    document.getElementById('scoreMsg').textContent = msgs[score];
+    document.getElementById('progressLabel').textContent = 'Complete!';
+    document.getElementById('progressBar').style.width = '100%';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function restart() {
+    score = 0; answered = [false,false,false,false];
+    document.getElementById('scoreCard').style.display = 'none';
+    ['q1a','q1b','q2a','q2b','q2c','q2d','q3a','q3b','q3c','q4a','q4b','q4c'].forEach(id => {
+      const el = document.getElementById(id); if(el) el.value = '';
+    });
+    document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+    document.querySelectorAll('.feedback').forEach(f => { f.style.display='none'; f.innerHTML=''; });
+    document.querySelectorAll('.btn-next').forEach(b => b.style.display='none');
+    document.querySelectorAll('.hint-box').forEach(h => h.style.display='none');
+    goTo(1);
+  }
+</script>
+</body>
+</html>
